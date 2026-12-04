@@ -1,134 +1,95 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { useInView } from '../hooks/useInView'
-import { Reveal, RevealLine } from './Reveal'
+import { education, experience, publications, toolkit } from '../data/portfolio'
+import { Reveal, Section } from './ui'
 
-const highlights = [
-  { target: 4, suffix: '', label: 'AI/ML projects shipped end-to-end' },
-  { target: 3, suffix: '+', label: 'Years building ML' },
-  { target: 2, suffix: '', label: 'Healthcare-AI systems built' },
-  { target: 4, suffix: '', label: 'Domains — vision, NLP, health, game AI' },
-]
-
-function CountUp({ target, suffix, active }: { target: number; suffix: string; active: boolean }) {
-  const [value, setValue] = useState(0)
-  useEffect(() => {
-    if (!active) return
-    let raf = 0
-    const duration = 1500
-    const start = performance.now()
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / duration)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setValue(Math.round(target * eased))
-      if (p < 1) raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [active, target])
+export function Research() {
   return (
-    <span className="display block text-5xl text-ink tabular-nums md:text-6xl">
-      {value}
-      <span className="text-accent">{suffix}</span>
-    </span>
+    <Section id="research" index="02" title="Research" intro="One paper accepted, one submitted.">
+      <div className="grid gap-5 md:grid-cols-2">
+        {publications.map((p, i) => (
+          <Reveal key={p.title} delay={i * 0.06}>
+            <article className="card flex h-full flex-col p-6 sm:p-7">
+              <span
+                className={`w-fit rounded-full px-2.5 py-1 font-mono text-[11px] ${
+                  p.status === 'Accepted' ? 'bg-live/10 text-live' : 'bg-accent-soft text-accent'
+                }`}
+              >
+                {p.status}
+              </span>
+              <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight">{p.title}</h3>
+              <p className="mt-auto pt-5 text-sm text-muted">
+                {p.authors} <span className="text-faint">·</span> <span className="italic">{p.venue}</span>
+              </p>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   )
 }
 
-const traits = [
-  'Deep Learning', 'Computer Vision', 'NLP', 'PyTorch', 'TensorFlow',
-  'scikit-learn', 'Python', 'Medical AI', 'Game AI',
-]
-
-export default function About() {
-  const [ref, inView] = useInView<HTMLElement>({ threshold: 0.15 })
-
+export function Experience() {
   return (
-    <section id="about" ref={ref} className="relative px-5 py-12 md:px-10 md:py-16">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="mb-6 flex items-baseline gap-4">
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">(01)</span>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-ink-soft">About</span>
-        </div>
+    <Section id="experience" index="03" title="Experience & education">
+      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <Reveal>
+          <ol className="relative space-y-10 border-l border-line pl-6">
+            {experience.map((e) => (
+              <li key={e.role} className="relative">
+                <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent" />
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="text-lg font-semibold tracking-tight">{e.role}</h3>
+                  <span className="font-mono text-xs text-faint">{e.period}</span>
+                </div>
+                <p className="text-sm text-muted">{e.org}</p>
+                <ul className="mt-3 space-y-2">
+                  {e.points.map((pt) => (
+                    <li key={pt} className="text-[15px] leading-relaxed text-muted">
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
 
-        <div className="grid gap-14 md:grid-cols-[1.3fr_1fr] md:gap-20">
-          {/* big editorial statement */}
-          <div>
-            <h2 className="display text-ink text-[clamp(2rem,5vw,4rem)]">
-              <RevealLine>I turn deep-learning</RevealLine>
-              <RevealLine delay={0.08}>
-                <span className="text-gradient">research</span> into models
-              </RevealLine>
-              <RevealLine delay={0.16}>that work in the</RevealLine>
-              <RevealLine delay={0.24}>real world.</RevealLine>
-            </h2>
+        <Reveal delay={0.08}>
+          <div className="space-y-4">
+            {education.map((ed) => (
+              <div key={ed.title} className="card p-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-semibold tracking-tight">{ed.title}</h3>
+                  <span className="shrink-0 font-mono text-xs text-faint">{ed.period}</span>
+                </div>
+                <p className="mt-1 text-sm text-muted">{ed.org}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  )
+}
 
-            <div className="mt-10 max-w-lg space-y-5 text-[15px] leading-relaxed text-ink-soft">
-              <Reveal delay={0.1}>
-                <p>
-                  I'm an AI/ML engineer focused on intelligent systems where research meets
-                  practical engineering — medical imaging that detects pneumonia, offline AI
-                  assistants that widen access, and game engines that learn strategy.
-                </p>
-              </Reveal>
-              <Reveal delay={0.18}>
-                <p>
-                  I'm looking for a full-time role on a team shipping production-grade AI. Below is
-                  a snapshot of what I work with and what I've built.
-                </p>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.2} className="mt-8 flex flex-wrap gap-2">
-              <>
-                {traits.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-ink/12 px-3.5 py-1.5 text-xs font-medium text-ink-soft"
-                  >
-                    {t}
+export function Toolkit() {
+  return (
+    <Section id="toolkit" index="04" title="Toolkit">
+      <Reveal>
+        <div className="divide-y divide-line border-y border-line">
+          {toolkit.map((g) => (
+            <div key={g.group} className="grid gap-3 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+              <span className="text-sm font-medium">{g.group}</span>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((it) => (
+                  <span key={it} className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-muted">
+                    {it}
                   </span>
                 ))}
-              </>
-            </Reveal>
-          </div>
-
-          {/* stat stack */}
-          <div className="md:sticky md:top-28 md:h-fit">
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10">
-              {highlights.map((h, i) => (
-                <motion.div
-                  key={h.label}
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="bg-paper p-6 md:p-7"
-                >
-                  <CountUp target={h.target} suffix={h.suffix} active={inView} />
-                  <p className="mt-2 text-xs font-medium text-ink-soft">{h.label}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="mt-px flex items-center gap-3 rounded-3xl border border-ink/10 bg-ink p-6 text-paper"
-            >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ember" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold">Open to opportunities</p>
-                <p className="mt-0.5 text-xs text-paper/60">
-                  Full-time AI/ML roles — remote or on-site
-                </p>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          ))}
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   )
 }

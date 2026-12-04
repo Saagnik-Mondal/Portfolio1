@@ -3,131 +3,84 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  :root {
+    --bg: 250 250 249;
+    --surface: 255 255 255;
+    --line: 231 229 228;
+    --ink: 17 17 19;
+    --muted: 82 82 91;
+    --faint: 140 140 150;
+    --accent: 79 70 229;
+    --accent-soft: 238 237 255;
+    --live: 22 163 74;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 10 10 12;
+    --surface: 19 19 23;
+    --line: 39 39 46;
+    --ink: 236 236 240;
+    --muted: 161 161 170;
+    --faint: 113 113 122;
+    --accent: 151 145 255;
+    --accent-soft: 33 30 72;
+    --live: 74 222 128;
+    color-scheme: dark;
   }
 
   html {
-    scrollbar-width: thin;
-    scrollbar-color: #C3BCA9 #E8E3D7;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-
-  html::-webkit-scrollbar {
-    width: 9px;
-  }
-  html::-webkit-scrollbar-track {
-    background: #E8E3D7;
-  }
-  html::-webkit-scrollbar-thumb {
-    background: #C3BCA9;
-    border-radius: 6px;
-  }
-
   body {
-    background-color: #F2EEE6;
-    color: #15130F;
-    font-family: 'Inter', system-ui, sans-serif;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    @apply bg-bg font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
-
-  /* Hide native cursor when custom cursor active (fine pointers only) */
-  @media (pointer: fine) {
-    html.has-custom-cursor,
-    html.has-custom-cursor * {
-      cursor: none !important;
-    }
-  }
-
   ::selection {
-    background: #15130F;
-    color: #F2EEE6;
+    @apply bg-accent/20;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 }
 
-@layer utilities {
-  .font-display {
-    font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
-
-  /* Oversized editorial display headings */
-  .display {
-    font-family: 'Bricolage Grotesque', Inter, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.86;
-  }
-
-  /* Electric accent fill */
-  .accent-fill {
-    background: linear-gradient(120deg, #3A2BFF, #6C5CFF);
-  }
-
-  .accent-text {
-    color: #3A2BFF;
-  }
-
-  /* Gradient text used for emphasis words */
-  .text-gradient {
-    background: linear-gradient(110deg, #3A2BFF 0%, #6C5CFF 45%, #FF5A2C 110%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  /* Soft glassy panel on paper */
-  .panel {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(14px) saturate(130%);
-    -webkit-backdrop-filter: blur(14px) saturate(130%);
-    border: 1px solid rgba(21, 19, 15, 0.08);
-  }
-
   .card {
-    background: rgba(255, 253, 248, 0.6);
-    border: 1px solid rgba(21, 19, 15, 0.08);
-    box-shadow: 0 1px 2px rgba(21, 19, 15, 0.03), 0 24px 48px -32px rgba(21, 19, 15, 0.25);
-    transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+    @apply rounded-2xl border border-line bg-surface;
   }
-
-  .hairline {
-    border-color: rgba(21, 19, 15, 0.12);
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted;
   }
-
-  /* Word/line mask reveal helper */
-  .mask {
-    overflow: hidden;
-    display: block;
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors;
   }
-
-  /* Film grain overlay */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    pointer-events: none;
-    opacity: 0.45;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+  .btn-primary {
+    @apply btn bg-ink text-bg hover:bg-ink/85;
   }
-
-  /* Tap target on touch — disable grain blend cost slightly */
-  @media (max-width: 768px) {
-    .grain { opacity: 0.3; }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-ink/30 hover:bg-surface;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-faint;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+/* Soft dotted grid behind the hero, faded at the edges. */
+.hero-grid {
+  background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(var(--accent) / 0.16), transparent);
 }

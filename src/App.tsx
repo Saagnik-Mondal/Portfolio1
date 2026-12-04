@@ -1,66 +1,33 @@
-import { useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { SmoothScrollProvider } from './lib/smooth-scroll'
-import Loader from './components/Loader'
-import Cursor from './components/Cursor'
-import Scene3D from './components/Scene3D'
-import Navbar from './components/Navbar'
+import { MotionConfig } from 'framer-motion'
+import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
+import Work from './components/Work'
+import { Experience, Research, Toolkit } from './components/About'
 import Contact from './components/Contact'
-
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
-  return (
-    <motion.div
-      style={{ scaleX }}
-      className="fixed left-0 top-0 z-[120] h-[2px] w-full origin-left accent-fill"
-    />
-  )
-}
-
-/** The WebGL orb lives behind the hero, then fades as you scroll past it so
- *  the sections below sit clean on the paper canvas. */
-function OrbLayer() {
-  const { scrollY } = useScroll()
-  const vh = typeof window !== 'undefined' ? window.innerHeight : 800
-  const opacity = useTransform(scrollY, [0, vh * 0.85], [1, 0])
-  return (
-    <motion.div style={{ opacity }} className="pointer-events-none fixed inset-0 z-0">
-      <Scene3D />
-    </motion.div>
-  )
-}
+import { profile } from './data/portfolio'
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
-
   return (
-    <>
-      <AnimatePresence>
-        {!loaded && <Loader onDone={() => setLoaded(true)} />}
-      </AnimatePresence>
-
-      <div className="grain" aria-hidden />
-      <Cursor />
-      <ScrollProgress />
-
-      <SmoothScrollProvider>
-        <div className="relative min-h-screen">
-          <OrbLayer />
-          <Navbar />
-          <main className="relative z-[2]">
-            <Hero />
-            <About />
-            <Projects />
-            <Skills />
-            <Contact />
-          </main>
+    <MotionConfig reducedMotion="user">
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <Research />
+        <Experience />
+        <Toolkit />
+        <Contact />
+      </main>
+      <footer className="border-t border-line">
+        <div className="page flex flex-wrap items-center justify-between gap-3 py-8 text-sm text-faint">
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+          <a href="#top" className="hover:text-ink">
+            Back to top ↑
+          </a>
         </div>
-      </SmoothScrollProvider>
-    </>
+      </footer>
+    </MotionConfig>
   )
 }
