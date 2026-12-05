@@ -1,0 +1,276 @@
+{
+  "name": "Saagnik Mondal",
+  "role": "Machine learning engineer & researcher",
+  "education": [
+    {
+      "title": "B.Tech, Computer Science & Engineering",
+      "org": "Jalpaiguri Government Engineering College",
+      "period": "2023 – 2027"
+    },
+    {
+      "title": "Certification Program in AI & ML",
+      "org": "Vishlesan i-Hub, IIT Patna, with Masai · Certificate of Excellence in Evaluation",
+      "period": "2025 – 2026"
+    }
+  ],
+  "status": "Open to 2027 internships and full-time roles",
+  "contact": {
+    "email": "sm2744@cse.jgec.ac.in",
+    "github": "https://github.com/Saagnik-Mondal",
+    "linkedin": "https://www.linkedin.com/in/saagnik-mondal/",
+    "site": "https://www.saagnik-mondal.me"
+  },
+  "publications": [
+    {
+      "title": "Calibrated Tropical Disease Diagnosis: A Multi-Layer Framework with Explainability and Temporal Reasoning",
+      "authors": "Saagnik Mondal, et al.",
+      "venue": "National Conference on Advanced Computing in Sustainable Development",
+      "year": "2025",
+      "status": "Accepted",
+      "role": "Lead author",
+      "results": [
+        {
+          "value": "89.96%",
+          "label": "accuracy on 1,635 held-out cases"
+        },
+        {
+          "value": "1.02%",
+          "label": "expected calibration error"
+        },
+        {
+          "value": "100%",
+          "label": "F1 on malaria, dengue and typhoid"
+        }
+      ]
+    },
+    {
+      "title": "An Empirical Study of Cross-Encoder Reranking for Evidence-Grounded Retrieval-Augmented Generation",
+      "authors": "Co-author",
+      "venue": "ICRCICN",
+      "year": "2027",
+      "status": "Submitted",
+      "role": "Co-author",
+      "results": [
+        {
+          "value": "0.669 → 0.726",
+          "label": "nDCG@10, keyword search → hybrid"
+        },
+        {
+          "value": "84%",
+          "label": "precision with calibrated abstention"
+        },
+        {
+          "value": "54%",
+          "label": "of questions answered, up from 16%"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Calibrated Tropical Disease Diagnosis",
+      "kind": "Medical AI · Lead researcher",
+      "year": "2024–25",
+      "summary": "A diagnosis model whose confidence can be trusted, with an explanation for every prediction. Accepted at a national conference.",
+      "headline": "1.02% calibration error",
+      "results": [
+        "5: clinical datasets merged into one table",
+        "7,368: duplicate records removed; they were inflating the results",
+        "10,895 × 468: unique rows × features left to learn from",
+        "33: diseases to tell apart",
+        "500 trees: Random Forest, max depth 20",
+        "1.02%: expected calibration error after isotonic regression and histogram binning",
+        "89.96%: accuracy on 1,635 held-out cases",
+        "100%: F1 on malaria, dengue and typhoid",
+        "SHAP: explains every single prediction",
+        "Accepted: National Conference on Advanced Computing in Sustainable Development, 2025"
+      ],
+      "stack": [
+        "scikit-learn",
+        "SHAP",
+        "Pandas",
+        "Calibration"
+      ],
+      "code": "Paper accepted, 2025"
+    },
+    {
+      "title": "ragbench: retrieval for RAG",
+      "kind": "LLMs · Retrieval · Research",
+      "year": "2026",
+      "summary": "A benchmark of four ways to find the right passages for an LLM (BM25, dense, hybrid, reranked), with a FastAPI service and calibrated confidence so the system knows when not to answer.",
+      "headline": "0.726 nDCG@10, hybrid",
+      "results": [
+        "0.669: nDCG@10 with BM25 keyword search alone",
+        "0.726: nDCG@10 with hybrid search: keywords plus embeddings",
+        "84%: precision while answering 54% of questions with calibrated confidence, instead of 16%"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "FastAPI"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/ragbench"
+    },
+    {
+      "title": "ISL Call",
+      "kind": "Computer vision · Real-time",
+      "year": "2026",
+      "summary": "A private browser video-call app for a hearing person and a Deaf person. Speech is shown as Indian Sign Language clips; signs become text and speech.",
+      "headline": "79.3% on unseen signers",
+      "results": [
+        "4,284: sign videos (58 GB), with resumable, CRC-checked downloads",
+        "21: hand landmarks per frame, extracted with MediaPipe",
+        "262: signs the recognizer knows",
+        "79.3%: top-1 accuracy on signers it never saw in training",
+        "44.9 → 57.4%: on webcam-quality video, after training on degraded copies",
+        "ONNX: runs in the browser during end-to-end encrypted calls; nothing is stored"
+      ],
+      "stack": [
+        "PyTorch",
+        "MediaPipe",
+        "ONNX",
+        "WebRTC"
+      ],
+      "code": "Code private for now"
+    },
+    {
+      "title": "leakcheck: is that accuracy real?",
+      "kind": "Data quality · Open source",
+      "year": "2026",
+      "summary": "A command-line auditor that finds duplicate rows, conflicting labels and train/test overlap, the mistakes that make a model look better than it is.",
+      "headline": "69.6% test rows already in train",
+      "results": [
+        "69.6%: of one public dataset’s test file was already in its training file",
+        "23.2%: duplicate rows in another public dataset of 247k rows"
+      ],
+      "stack": [
+        "Python",
+        "Pandas",
+        "pytest"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/leakcheck"
+    },
+    {
+      "title": "Suspicious Transactions & Mule Accounts",
+      "kind": "Machine learning · Finance",
+      "year": "2026",
+      "summary": "Finding the few fraud cases in a huge, very imbalanced banking dataset, and refusing a score that was too good to be true.",
+      "headline": "0.914 PR-AUC",
+      "results": [
+        "111 : 1: normal to fraud: 81 fraud cases among 9,001 normal ones",
+        "3,923 → 3,117: columns after cleaning (28% missing on average)",
+        "0.914: PR-AUC with XGBoost and 5-fold cross-validation",
+        "68 / 81: fraud cases caught",
+        "1: false alarm in 9,001 normal transactions",
+        "SHAP: explains why each account was flagged"
+      ],
+      "stack": [
+        "XGBoost",
+        "SHAP",
+        "Pandas"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/-Detection-of-Suspicious-Transactions-and-Mule-Accounts"
+    }
+  ],
+  "other_systems": [
+    {
+      "title": "ML Sentinel",
+      "kind": "MLOps",
+      "summary": "Serves a fraud model behind an API, logs every prediction to PostgreSQL, detects data drift (KS, chi-square) and retrains automatically, with versioned models and live dashboards.",
+      "stack": [
+        "FastAPI",
+        "Docker",
+        "MLflow",
+        "PostgreSQL",
+        "Grafana"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/ai-platform"
+    },
+    {
+      "title": "India Payments Growth Case",
+      "kind": "Analytics · Product",
+      "summary": "SQL on 34 quarters of PhonePe Pulse data across 783 districts; CI rebuilds every result on each push. Recommends a growth change, a north-star metric and a sized A/B test.",
+      "stack": [
+        "SQL",
+        "DuckDB",
+        "Python"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/india-payments-product-case"
+    },
+    {
+      "title": "Olist Review Drivers",
+      "kind": "Analytics · Product",
+      "summary": "About 100,000 marketplace orders: what drives 1–2 star reviews, where the delay happens, and which fix to test first.",
+      "stack": [
+        "SQL",
+        "DuckDB",
+        "Python"
+      ],
+      "code": "https://github.com/Saagnik-Mondal/olist-product-analytics"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Lead Researcher, Medical AI",
+      "org": "Independent research · JGEC",
+      "period": "Jun 2024 – Dec 2025",
+      "points": [
+        "Merged five clinical datasets into 10,895 unique rows, removing 7,368 duplicates that inflated results.",
+        "Built and calibrated the diagnosis model (89.96% accuracy, 1.02% ECE) and wrote the accepted paper."
+      ]
+    },
+    {
+      "role": "Project Manager Intern",
+      "org": "Pehchaan The Street School · Remote",
+      "period": "Jun 2025 – Aug 2025",
+      "points": [
+        "Tracked timelines and volunteer performance across centers; wrote impact reports that guided program decisions."
+      ]
+    }
+  ],
+  "toolkit": {
+    "machine-learning": [
+      "PyTorch",
+      "TensorFlow",
+      "scikit-learn",
+      "XGBoost",
+      "LightGBM",
+      "SHAP",
+      "MediaPipe",
+      "ONNX"
+    ],
+    "llm": [
+      "RAG",
+      "Retrieval evaluation",
+      "Structured output",
+      "Ollama",
+      "LangGraph"
+    ],
+    "data": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "DuckDB",
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "engineering": [
+      "FastAPI",
+      "Docker",
+      "MLflow",
+      "Git",
+      "GitHub Actions",
+      "pytest"
+    ],
+    "analysis": [
+      "Statistics",
+      "A/B test design",
+      "Calibration",
+      "Matplotlib",
+      "Grafana",
+      "Streamlit"
+    ]
+  },
+  "note": "Every number is a real result from the project’s own evaluation."
+}

@@ -1,33 +1,31 @@
+import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Work from './components/Work'
-import { Experience, Research, Toolkit } from './components/About'
-import Contact from './components/Contact'
-import { profile } from './data/portfolio'
+import Header from './sections/Header'
+import Intro from './intro/Intro'
+import Hero from './sections/Hero'
+import Research from './sections/Research'
+import Projects from './sections/Projects'
+import { Built, Contact, Experience, Footer, References } from './sections/Rest'
+import { startScroll } from './lib/scroll'
 
 export default function App() {
+  useEffect(() => startScroll(), [])
+
   return (
     <MotionConfig reducedMotion="user">
-      <Nav />
-      <main>
+      <Intro />
+      <div className="grain" aria-hidden />
+      <Header />
+      <main className="relative">
         <Hero />
-        <Work />
         <Research />
+        <Projects />
+        <Built />
         <Experience />
-        <Toolkit />
+        <References />
         <Contact />
       </main>
-      <footer className="border-t border-line">
-        <div className="page flex flex-wrap items-center justify-between gap-3 py-8 text-sm text-faint">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <a href="#top" className="hover:text-ink">
-            Back to top ↑
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </MotionConfig>
   )
 }
