@@ -3,17 +3,17 @@
 
 export const profile = {
   name: 'Saagnik Mondal',
-  role: 'AI / ML Engineer',
-  roleLong: 'Machine learning engineer & researcher',
+  role: 'AI Engineer',
+  roleLong: 'AI engineer · LLMs, retrieval, on-device vision',
   tagline: 'B.Tech CSE · JGEC · Class of 2027',
   email: 'sm2744@cse.jgec.ac.in',
   github: 'https://github.com/Saagnik-Mondal',
   linkedin: 'https://www.linkedin.com/in/saagnik-mondal/',
-  status: 'Open to 2027 internships and full-time roles',
+  status: 'Open to 2027 AI engineering internships and full-time roles',
 }
 
-export type ChapterId = 'isl' | 'medical' | 'rag' | 'leak' | 'fraud'
-export type Step = { value?: string; text: string }
+export type ChapterId = 'scrag' | 'rag' | 'isl' | 'agent' | 'sentinel'
+export type Step = { label?: string; value?: string; text: string }
 export type Chapter = {
   id: ChapterId
   code: string
@@ -29,116 +29,99 @@ export type Chapter = {
   note?: string
 }
 
+// The AI systems, in the order the page plays them. Each is told as a short story anyone can
+// follow: the problem, what was built, how it works, the result. Plain words; at most one
+// number per project, and that number is real (resumes/Interview_Prep/Project_Guide.md).
 export const chapters: Chapter[] = [
   {
-    id: 'medical',
-    code: 'MEDICAL_AI',
-    title: 'Calibrated Tropical Disease Diagnosis',
-    kind: 'Medical AI · Lead researcher',
-    year: '2024–25',
-    headline: '1.02%',
-    headlineLabel: 'calibration error',
-    summary:
-      'A diagnosis model whose confidence can be trusted, with an explanation for every prediction. Accepted at a national conference.',
+    id: 'scrag',
+    code: 'TEAM PROJECT',
+    title: 'A chatbot that checks its own answers',
+    kind: 'LLMs · RAG · JGEC team project',
+    year: '2026',
+    headline: '7 / 8',
+    headlineLabel: 'made-up answers caught',
+    summary: 'AI chatbots sometimes make things up. Our team built one that double-checks every sentence before you see it.',
     steps: [
-      { value: '5', text: 'clinical datasets merged into one table' },
-      { value: '7,368', text: 'duplicate records removed; they were inflating the results' },
-      { value: '10,895 × 468', text: 'unique rows × features left to learn from' },
-      { value: '33', text: 'diseases to tell apart' },
-      { value: '500 trees', text: 'Random Forest, max depth 20' },
-      { value: '1.02%', text: 'expected calibration error after isotonic regression and histogram binning' },
-      { value: '89.96%', text: 'accuracy on 1,635 held-out cases' },
-      { value: '100%', text: 'F1 on malaria, dengue and typhoid' },
-      { value: 'SHAP', text: 'explains every single prediction' },
-      { value: 'Accepted', text: 'National Conference on Advanced Computing in Sustainable Development, 2025' },
+      { label: 'The problem', text: 'An AI can sound completely sure of itself and still be wrong.' },
+      { label: 'What we built', text: 'It first finds the right pages, then answers only from what those pages say.' },
+      { label: 'How it checks', text: 'Every sentence is checked against the pages. If one isn’t backed up, it looks again and rewrites just that sentence.' },
+      { label: 'The result', value: '7 / 8', text: 'made-up answers caught in a test. It is sometimes too careful, so that is what we are fixing next.' },
     ],
-    tech: ['scikit-learn', 'SHAP', 'Pandas', 'Calibration'],
-    note: 'Paper accepted, 2025',
+    tech: ['LangGraph', 'Ollama', 'Groq', 'Gemini', 'FastAPI'],
+    note: 'Team project at JGEC',
   },
   {
     id: 'rag',
-    code: 'RETRIEVAL',
-    title: 'ragbench: retrieval for RAG',
-    kind: 'LLMs · Retrieval · Research',
+    code: 'RAGBENCH',
+    title: 'Teaching AI search to find the right thing',
+    kind: 'LLMs · Retrieval · Evaluation',
     year: '2026',
-    headline: '0.726',
-    headlineLabel: 'nDCG@10, hybrid',
-    summary:
-      'A benchmark of four ways to find the right passages for an LLM (BM25, dense, hybrid, reranked), with a FastAPI service and calibrated confidence so the system knows when not to answer.',
+    headline: '54%',
+    headlineLabel: 'answered, about 84% right',
+    summary: 'Before an AI can answer, it has to find the right information. I built a fair test of which ways of searching actually work.',
     steps: [
-      { text: 'Every document becomes a point in embedding space' },
-      { text: 'A question arrives and is embedded the same way' },
-      { value: '0.669', text: 'nDCG@10 with BM25 keyword search alone' },
-      { value: '0.726', text: 'nDCG@10 with hybrid search: keywords plus embeddings' },
-      { text: 'A cross-encoder re-reads and reorders the shortlist, the subject of my co-authored paper (submitted to ICRCICN 2027)' },
-      { value: '84%', text: 'precision while answering 54% of questions with calibrated confidence, instead of 16%' },
+      { label: 'The problem', text: 'If the search finds the wrong page, even the best AI gives a wrong answer.' },
+      { label: 'What I built', text: 'A fair test: four ways of searching, all graded against answers written by experts.' },
+      { label: 'What I found', text: 'Searching by words and by meaning together worked best. A slower “double-check” step didn’t help here.' },
+      { label: 'The result', value: '54%', text: 'of questions answered, about 84% of them right. Before, only 15.7%. It learned to say “I don’t know”.' },
     ],
-    tech: ['Python', 'scikit-learn', 'FastAPI'],
+    tech: ['Python', 'Embeddings', 'Rerankers', 'FastAPI'],
     link: 'https://github.com/Saagnik-Mondal/ragbench',
   },
   {
     id: 'isl',
-    code: 'ISL_CALL',
-    title: 'ISL Call',
-    kind: 'Computer vision · Real-time',
+    code: 'ISL CALL',
+    title: 'Video calls between Deaf and hearing people',
+    kind: 'Computer vision · On-device AI',
     year: '2026',
     headline: '79.3%',
-    headlineLabel: 'on unseen signers',
-    summary:
-      'A private browser video-call app for a hearing person and a Deaf person. Speech is shown as Indian Sign Language clips; signs become text and speech.',
+    headlineLabel: 'right on people it never saw',
+    summary: 'Many Deaf people in India use Indian Sign Language, and most hearing people don’t know it. I built a video call that translates between them, live.',
     steps: [
-      { value: '4,284', text: 'sign videos (58 GB), with resumable, CRC-checked downloads' },
-      { value: '21', text: 'hand landmarks per frame, extracted with MediaPipe' },
-      { text: 'The browser computes features exactly as training did; a shared test fixture proves it' },
-      { value: '262', text: 'signs the recognizer knows' },
-      { value: '79.3%', text: 'top-1 accuracy on signers it never saw in training' },
-      { value: '44.9 → 57.4%', text: 'on webcam-quality video, after training on degraded copies' },
-      { value: 'ONNX', text: 'runs in the browser during end-to-end encrypted calls; nothing is stored' },
+      { label: 'The problem', text: 'A Deaf person and a hearing person can’t easily talk on a video call.' },
+      { label: 'What I built', text: 'The app watches the hands, turns signs into text and speech, and turns speech back into signs.' },
+      { label: 'How it learned', text: 'From thousands of videos of Deaf signers. My first try scored 97%, but it was memorising, not learning, so I tested it on new people.' },
+      { label: 'The result', value: '79.3%', text: 'right on people it had never seen, across 262 signs. It runs in the browser; no video leaves your device.' },
     ],
-    tech: ['PyTorch', 'MediaPipe', 'ONNX', 'WebRTC'],
+    tech: ['PyTorch', 'MediaPipe', 'ONNX', 'Whisper'],
     note: 'Code private for now',
   },
   {
-    id: 'leak',
-    code: 'LEAKCHECK',
-    title: 'leakcheck: is that accuracy real?',
-    kind: 'Data quality · Open source',
+    id: 'agent',
+    code: 'ODYSSEUS',
+    title: 'Stopping an AI assistant from being tricked',
+    kind: 'AI agents · Security · Open source',
     year: '2026',
-    headline: '69.6%',
-    headlineLabel: 'test rows already in train',
-    summary:
-      'A command-line auditor that finds duplicate rows, conflicting labels and train/test overlap, the mistakes that make a model look better than it is.',
+    headline: '6',
+    headlineLabel: 'problems reported, 2 serious',
+    summary: 'Odysseus is a free AI assistant that can use your files and the web. I found a way a web page could trick it, and fixed it.',
     steps: [
-      { text: 'Two files: the training set and the test set' },
-      { text: 'leakcheck compares every row across both files' },
-      { value: '69.6%', text: 'of one public dataset’s test file was already in its training file' },
-      { value: '23.2%', text: 'duplicate rows in another public dataset of 247k rows' },
-      { text: 'Rows with the same features but different labels are flagged too' },
+      { label: 'The problem', text: 'AI assistants read web pages. A page can hide instructions, and the AI may follow them.' },
+      { label: 'What I found', text: 'One bad page could make Odysseus hand over the keys to your account.' },
+      { label: 'What I fixed', text: 'I locked those files away from the AI, and wrote tests to prove it stays locked.' },
+      { label: 'The result', value: '6', text: 'problems written up in a full report for the project, 2 of them serious.' },
     ],
-    tech: ['Python', 'Pandas', 'pytest'],
-    link: 'https://github.com/Saagnik-Mondal/leakcheck',
+    tech: ['Prompt injection', 'Threat modelling', 'Ollama'],
+    link: 'https://github.com/Saagnik-Mondal/odysseus-fixed',
   },
   {
-    id: 'fraud',
-    code: 'FRAUD_SCAN',
-    title: 'Suspicious Transactions & Mule Accounts',
-    kind: 'Machine learning · Finance',
+    id: 'sentinel',
+    code: 'ML SENTINEL',
+    title: 'An AI that notices when it gets worse',
+    kind: 'MLOps · Production ML',
     year: '2026',
-    headline: '0.914',
-    headlineLabel: 'PR-AUC',
-    summary:
-      'Finding the few fraud cases in a huge, very imbalanced banking dataset, and refusing a score that was too good to be true.',
+    headline: '16',
+    headlineLabel: 'live dashboard panels',
+    summary: 'AI models get worse over time, because the world changes. This one watches itself and keeps itself up to date.',
     steps: [
-      { value: '111 : 1', text: 'normal to fraud: 81 fraud cases among 9,001 normal ones' },
-      { value: '3,923 → 3,117', text: 'columns after cleaning (28% missing on average)' },
-      { text: 'A leaky “account blocked” column faked a perfect score; it was detected and removed' },
-      { value: '0.914', text: 'PR-AUC with XGBoost and 5-fold cross-validation' },
-      { value: '68 / 81', text: 'fraud cases caught' },
-      { value: '1', text: 'false alarm in 9,001 normal transactions' },
-      { value: 'SHAP', text: 'explains why each account was flagged' },
+      { label: 'The problem', text: 'A fraud detector trained on last year’s data can miss this year’s fraud.' },
+      { label: 'What I built', value: '16', text: 'live dashboard panels watch every decision the fraud model makes.' },
+      { label: 'How it fixes itself', text: 'When the data changes too much, it trains a new version and tests it.' },
+      { label: 'The result', text: 'The new version goes live only if it is better, without anyone restarting anything.' },
     ],
-    tech: ['XGBoost', 'SHAP', 'Pandas'],
-    link: 'https://github.com/Saagnik-Mondal/-Detection-of-Suspicious-Transactions-and-Mule-Accounts',
+    tech: ['FastAPI', 'LightGBM', 'MLflow', 'Grafana', 'Docker'],
+    link: 'https://github.com/Saagnik-Mondal/ai-platform',
   },
 ]
 
@@ -152,47 +135,49 @@ export type Project = {
   link?: string
 }
 
+// Also built: smaller systems, same standard.
 export const systems: Project[] = [
   {
-    title: 'ML Sentinel',
-    file: 'ml_sentinel',
-    kind: 'MLOps',
+    title: 'leakcheck',
+    file: 'leakcheck',
+    kind: 'Evaluation · Open source',
     summary:
-      'Serves a fraud model behind an API, logs every prediction to PostgreSQL, detects data drift (KS, chi-square) and retrains automatically, with versioned models and live dashboards.',
-    metrics: [],
-    tech: ['FastAPI', 'Docker', 'MLflow', 'PostgreSQL', 'Grafana'],
-    link: 'https://github.com/Saagnik-Mondal/ai-platform',
-  },
-  {
-    title: 'India Payments Growth Case',
-    file: 'india_payments',
-    kind: 'Analytics · Product',
-    summary:
-      'SQL on 34 quarters of PhonePe Pulse data across 783 districts; CI rebuilds every result on each push. Recommends a growth change, a north-star metric and a sized A/B test.',
+      'A tool that catches the mistakes that make a model look better than it is, like test data that is already in the training set.',
     metrics: [
-      { value: '170', label: 'large districts with low usage per user' },
-      { value: '0.10', label: 'Spearman: merchant density barely predicts usage' },
+      { value: '69.6%', label: 'of one public dataset’s test file was already in its training file' },
+      { value: '77.0% → 66.5%', label: 'a nearest-neighbour model, once duplicates were kept out of the test set (247k-row dataset)' },
     ],
-    tech: ['SQL', 'DuckDB', 'Python'],
-    link: 'https://github.com/Saagnik-Mondal/india-payments-product-case',
+    tech: ['Python', 'Pandas', 'pytest'],
+    link: 'https://github.com/Saagnik-Mondal/leakcheck',
   },
   {
-    title: 'Olist Review Drivers',
-    file: 'olist_reviews',
-    kind: 'Analytics · Product',
-    summary: 'About 100,000 marketplace orders: what drives 1–2 star reviews, where the delay happens, and which fix to test first.',
-    metrics: [{ value: '8% → 34%', label: '8% of orders arrive late, yet cause 34% of 1–2 star reviews' }],
-    tech: ['SQL', 'DuckDB', 'Python'],
-    link: 'https://github.com/Saagnik-Mondal/olist-product-analytics',
+    title: 'Fraud & mule-account detection',
+    file: 'fraud',
+    kind: 'Machine learning · Finance',
+    summary:
+      'Finds fraud in bank accounts, and explains every flag. A column that gave the answer away was caught and removed first.',
+    metrics: [
+      { value: '0.914', label: 'PR-AUC, XGBoost, 5-fold cross-validation' },
+      { value: '68 / 81', label: 'fraud cases caught, with 1 false alarm in 9,001 normal rows' },
+    ],
+    tech: ['XGBoost', 'SHAP', 'Pandas'],
+    link: 'https://github.com/Saagnik-Mondal/-Detection-of-Suspicious-Transactions-and-Mule-Accounts',
+  },
+  {
+    title: 'Smart Buddy',
+    file: 'smart_buddy',
+    kind: 'Local LLM · Voice',
+    summary:
+      'An Amazon Echo that answers from an LLM running on my own Mac, with web search and memory for follow-ups.',
+    metrics: [],
+    tech: ['Ollama', 'Qwen3 4B', 'Python'],
   },
 ]
 
 export const moreWork: { title: string; text: string; tag: string; link?: string }[] = [
-  { title: 'Rookery', text: 'Chess engine written from scratch; every change is checked with statistical match tests.', tag: 'private' },
-  { title: 'Personal Chess Coach', text: 'Imports 118,000+ games and reviews mine with my own engine. Found 92% of my recent losses were on time.', tag: 'private' },
-  { title: 'Self-Correcting RAG', text: 'Splits an answer into claims, checks each against the sources and rewrites only the unsupported ones.', tag: 'college' },
-  { title: 'Smart Buddy', text: 'Amazon Echo answers from a local LLM (Qwen3 4B via Ollama) with web search and follow-up memory.', tag: 'personal' },
-  { title: 'Chest X-Ray Pneumonia CNN', text: 'Early CNN project classifying chest X-rays.', tag: '40 ★', link: 'https://github.com/Saagnik-Mondal/Chest-X-Ray-Images-Pneumonia-' },
+  { title: 'Rookery', text: 'A chess engine written from scratch in Rust; every change is kept only if a statistical match test (SPRT) proves it stronger.', tag: 'private' },
+  { title: 'Personal Chess Coach', text: 'Reviews my games with my own engine. It found 92% of my recent losses were on time.', tag: 'private' },
+  { title: 'Chest X-Ray Pneumonia CNN', text: 'An early CNN project classifying chest X-rays.', tag: '40 ★', link: 'https://github.com/Saagnik-Mondal/Chest-X-Ray-Images-Pneumonia-' },
 ]
 
 export const publications = [
@@ -203,11 +188,13 @@ export const publications = [
     year: '2025',
     status: 'Accepted',
     role: 'Lead author',
-    story: '#medical',
+    story: '',
+    abstract:
+      'An AI that suggests which tropical disease a patient may have from their symptoms, and is honest about how sure it is. When it says it is 90% sure, it should be right about 9 times in 10, and it explains every answer.',
     results: [
-      { value: '89.96%', label: 'accuracy on 1,635 held-out cases' },
-      { value: '1.02%', label: 'expected calibration error' },
-      { value: '100%', label: 'F1 on malaria, dengue and typhoid' },
+      { value: '1.02%', label: 'gap between how sure it says it is and how often it is right' },
+      { value: '89.96%', label: 'right on 1,635 patients it had not seen' },
+      { value: '100%', label: 'no mistakes on malaria, dengue and typhoid' },
     ],
   },
   {
@@ -217,12 +204,10 @@ export const publications = [
     year: '2027',
     status: 'Submitted',
     role: 'Co-author',
-    story: '#rag',
-    results: [
-      { value: '0.669 → 0.726', label: 'nDCG@10, keyword search → hybrid' },
-      { value: '84%', label: 'precision with calibrated abstention' },
-      { value: '54%', label: 'of questions answered, up from 16%' },
-    ],
+    story: 'rag',
+    abstract:
+      'Does an extra “double-check” step make AI answers stick to their sources? A study from our JGEC team. In my own tests, the answer depended on the data.',
+    results: [] as { value: string; label: string }[],
   },
 ]
 
@@ -254,16 +239,18 @@ export const education = [
 ]
 
 export const toolkit = [
-  { group: 'machine-learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'LightGBM', 'SHAP', 'MediaPipe', 'ONNX'] },
-  { group: 'llm', items: ['RAG', 'Retrieval evaluation', 'Structured output', 'Ollama', 'LangGraph'] },
-  { group: 'data', items: ['Python', 'SQL', 'Pandas', 'NumPy', 'DuckDB', 'PostgreSQL', 'SQLite'] },
-  { group: 'engineering', items: ['FastAPI', 'Docker', 'MLflow', 'Git', 'GitHub Actions', 'pytest'] },
-  { group: 'analysis', items: ['Statistics', 'A/B test design', 'Calibration', 'Matplotlib', 'Grafana', 'Streamlit'] },
+  { group: 'llms & rag', items: ['RAG', 'Hybrid search (BM25 + embeddings)', 'Cross-encoder reranking', 'Claim verification (NLI)', 'LangGraph', 'Ollama', 'Groq & Gemini APIs'] },
+  { group: 'agents & safety', items: ['Prompt-injection review', 'Tool permissions', 'Threat modelling'] },
+  { group: 'models', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'LightGBM', 'SHAP'] },
+  { group: 'vision & on-device', items: ['MediaPipe', 'ONNX', 'Whisper', 'Vosk'] },
+  { group: 'evaluation', items: ['nDCG, MRR, recall', 'Calibration (ECE)', 'Cross-validation', 'Leakage audits', 'A/B test design'] },
+  { group: 'mlops', items: ['FastAPI', 'Docker', 'MLflow', 'Evidently', 'Prometheus', 'Grafana', 'PostgreSQL', 'GitHub Actions', 'pytest'] },
+  { group: 'data', items: ['Python', 'SQL', 'Pandas', 'NumPy', 'DuckDB'] },
 ]
 
 export const navLinks = [
+  { label: 'Systems', href: '#projects' },
   { label: 'Research', href: '#research' },
-  { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'References', href: '#references' },
   { label: 'Contact', href: '#contact' },

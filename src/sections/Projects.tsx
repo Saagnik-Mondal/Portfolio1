@@ -1,126 +1,96 @@
-import { chapters } from '../data/portfolio'
-import { source } from '../data/sources'
-import { HOLO } from '../ui/Holo'
-import { ArrowUpRight, Card, Cite, Compare, Glyph, More, Section } from '../ui/kit'
+// Work: five AI systems, each a short entry. On wide screens one live window sits beside the
+// list and shows whichever system you are reading, doing its job; on phones each entry has
+// its own window.
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { chapters, type Chapter } from '../data/portfolio'
+import { DEMOS } from '../demo'
+import { useScript, Window } from '../demo/kit'
+import { ArrowUpRight, EASE } from '../ui/kit'
 
-// Each project is a piece, for a reason.
-const PIECE: Record<string, { g: string; name: string; why: string }> = {
-  medical: { g: '♗', name: 'Bishop', why: 'Sees along the long diagonal: five datasets, one calibrated model.' },
-  rag: { g: '♖', name: 'Rook', why: 'Moves in straight lines: retrieve, rerank, then answer or decline.' },
-  isl: { g: '♘', name: 'Knight', why: 'The only piece that jumps: from sign to speech.' },
-  leak: { g: '♙', name: 'Pawn', why: 'Small, but it stops a fake win.' },
-  fraud: { g: '♛', name: 'Queen', why: 'Watches every line at once.' },
+function Live({ id }: { id: Chapter['id'] }) {
+  const demo = DEMOS[id]
+  const ref = useRef<HTMLDivElement>(null)
+  const { f, loop } = useScript(demo.frames, ref)
+  const View = demo.View
+  return (
+    <div ref={ref}>
+      <Window title={demo.title} note={demo.note}>
+        <View key={loop} f={f} />
+      </Window>
+    </div>
+  )
 }
 
-// How I work. Each rule is backed by a result, cited.
-const rules = [
-  { title: 'Test on people it never met.', value: '79.3%', cite: 'isl:4' },
-  { title: 'Distrust a perfect score.', value: '0.914', cite: 'fraud:3' },
-  { title: 'Know when not to answer.', value: '84%', cite: 'rag:5' },
-]
+function Entry({ c, index, onActive }: { c: Chapter; index: number; onActive: (i: number) => void }) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && onActive(index), { rootMargin: '-45% 0px -45% 0px' })
+    io.observe(ref.current!)
+    return () => io.disconnect()
+  }, [index, onActive])
+
+  return (
+    <article ref={ref} id={`card-${c.id}`} data-swarm className="scroll-mt-24 py-14 lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center lg:py-0">
+      <p data-drop className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
+        {String(index + 1).padStart(2, '0')} · {c.kind}
+      </p>
+      <h3 data-drop className="mt-4 font-serif text-[clamp(2.1rem,3.6vw,3.6rem)] leading-[1.02] tracking-[-0.01em]">
+        <span data-mark>{c.title}</span>
+      </h3>
+      <p data-drop className="mt-4 max-w-[30rem] text-[16px] leading-relaxed text-ink/65">{c.summary}</p>
+      <div data-drop className="mt-7 flex items-baseline gap-4">
+        <span className="text-[clamp(2rem,3vw,2.8rem)] font-medium tracking-[-0.04em] text-amber">{c.headline}</span>
+        <span className="max-w-[14rem] text-[13.5px] leading-snug text-ink/60">{c.headlineLabel}</span>
+      </div>
+      <div data-drop className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.1em] text-mute">
+        <span>{c.tech.slice(0, 4).join(' · ')}</span>
+        {c.link && (
+          <a href={c.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-ink hover:text-signal">
+            Code <ArrowUpRight />
+          </a>
+        )}
+      </div>
+      <div data-drop className="mt-8 lg:hidden">
+        <Live id={c.id} />
+      </div>
+    </article>
+  )
+}
 
 export default function Projects() {
+  const [active, setActive] = useState(0)
   return (
-    <Section
-      id="projects"
-      n="02"
-      label="Projects · the knight"
-      glyph="♘"
-      title="Pieces that jump to new squares."
-      note="Five projects. Each one is judged on data it never saw in training."
-    >
-      <Card>
-        <p className="label">Three rules</p>
-        <ul className="mt-4 border-t border-line">
-          {rules.map((r) => (
-            <li key={r.title} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-              <span className="text-[15px] font-medium tracking-[-0.01em]">{r.title}</span>
-              <span className="shrink-0 text-[1.35rem] font-medium tracking-[-0.03em] text-signal">
-                {r.value}
-                <Cite k={r.cite} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+    <section id="work" className="relative z-10 scroll-mt-10 py-[10svh]">
+      <div className="page">
+        <div data-swarm>
+          <h2 data-drop className="font-serif text-[clamp(3rem,7vw,7.5rem)] leading-none tracking-[-0.02em]">Work</h2>
+          <p data-drop className="mt-4 max-w-[34rem] text-[16px] text-ink/60">Five AI systems I built, each shown doing its job. The results are real.</p>
+        </div>
 
-      {chapters.map((c, idx) => {
-        const piece = PIECE[c.id]
-        const headlineKey = c.steps.findIndex((s) => s.value === c.headline)
-        return (
-          <Card key={c.id} id={`card-${c.id}`}>
-            {HOLO[c.id] && (() => {
-              const V = HOLO[c.id]
-              return <V />
-            })()}
-            <p className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink/65">
-              <Glyph g={piece.g} className="mt-[1px] text-[18px]" />
-              <span>
-                <span className="font-medium text-ink">{piece.name}.</span> {piece.why}
-              </span>
-            </p>
-            <p className="label mt-6">
-              {String(idx + 1).padStart(2, '0')} · {c.kind} · {c.year}
-            </p>
-            <h3 className="mt-3 text-[clamp(1.6rem,2.3vw,2.1rem)] font-medium leading-[1.08] tracking-[-0.03em]">{c.title}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{c.summary}</p>
-
-            <div className="mt-6 flex items-end gap-4 border-t border-line pt-5">
-              <p className="text-[2.6rem] font-medium leading-none tracking-[-0.05em] text-signal">
-                {c.headline}
-                {headlineKey >= 0 && source(`${c.id}:${headlineKey}`) && <Cite k={`${c.id}:${headlineKey}`} />}
-              </p>
-              <p className="pb-1 text-[13px] leading-snug text-ink/65">{c.headlineLabel}</p>
+        <div className="mt-6 grid gap-x-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            {chapters.map((c, i) => (
+              <Entry key={c.id} c={c} index={i} onActive={setActive} />
+            ))}
+          </div>
+          <div className="hidden lg:col-span-7 lg:block">
+            <div className="sticky top-[12svh] py-[6svh]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={chapters[active].id}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <Live id={chapters[active].id} />
+                </motion.div>
+              </AnimatePresence>
             </div>
-            {c.id === 'isl' && (
-              <div className="mt-5">
-                <Compare label="Top-1 on webcam-quality video" a={['before', 44.9]} b={['after', 57.4]} max={100} fmt={(v) => `${v}%`} />
-              </div>
-            )}
-            {c.id === 'rag' && (
-              <div className="mt-5">
-                <Compare label="Questions answered" a={['before', 16]} b={['calibrated', 54]} max={100} fmt={(v) => `${v}%`} />
-              </div>
-            )}
-
-            <More label="How it was built and tested">
-              <ol className="border-t border-line">
-                {c.steps.map((s, k) => (
-                  <li key={k} className="grid grid-cols-[1.8rem_1fr] gap-x-2 border-b border-line py-2.5">
-                    <span className="pt-0.5 font-mono text-[11px] text-ink/35">{String(k + 1).padStart(2, '0')}</span>
-                    <span className="text-[14px] leading-snug text-ink/75">
-                      {s.value && (
-                        <span className="mr-1.5 font-medium text-ink">
-                          {s.value}
-                          {source(`${c.id}:${k}`) && <Cite k={`${c.id}:${k}`} />}
-                        </span>
-                      )}
-                      {s.text}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </More>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {c.tech.map((t) => (
-                  <span key={t} className="rounded-full border border-ink/20 px-2.5 py-1 font-mono text-[11px]">
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {c.link ? (
-                <a href={c.link} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 text-[14px]">
-                  Code <ArrowUpRight />
-                </a>
-              ) : (
-                <span className="text-[13px] text-mute">{c.note}</span>
-              )}
-            </div>
-          </Card>
-        )
-      })}
-    </Section>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

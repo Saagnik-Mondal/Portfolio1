@@ -4,15 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // v10 is dark: 'paper' is the page (near black), 'ink' the text (warm white)
-        paper: '#0A0908',
-        night: '#0E0D0C',
-        card: '#131110',
-        ink: '#F2EFE9',
-        mute: 'rgba(242,239,233,0.55)',
-        line: 'rgba(242,239,233,0.12)',
-        amber: '#FF8A3D',
-        // the one signal colour: attention, citations, the thing that matters
+        // v12 is light. Colours are CSS variables so a `.dark` scope (the opening, the app
+        // windows) can flip them: 'paper' is the page, 'ink' the text, 'amber' the accent.
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        mute: 'rgb(var(--ink) / 0.55)',
+        line: 'rgb(var(--ink) / 0.12)',
+        amber: 'rgb(var(--amber) / <alpha-value>)',
         signal: '#FF4F00',
       },
       fontFamily: {

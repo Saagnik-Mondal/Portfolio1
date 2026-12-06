@@ -18,8 +18,8 @@ const add = (group: string, key: string, value: string, claim: string, from: str
 }
 
 publications.forEach((p, i) => {
-  const short = p.story === '#medical' ? 'Calibrated tropical disease diagnosis' : 'Cross-encoder reranking for grounded RAG'
-  p.results.forEach((r, k) => add(p.story.slice(1), `paper${i}:${k}`, r.value, r.label, short, `${p.venue}, ${p.year} · ${p.status}`))
+  const short = i === 0 ? 'Calibrated tropical disease diagnosis' : 'Cross-encoder reranking for grounded RAG'
+  p.results.forEach((r, k) => add(`paper${i}`, `paper${i}:${k}`, r.value, r.label, short, `${p.venue}, ${p.year} · ${p.status}`))
 })
 chapters.forEach((c) =>
   c.steps.forEach((s, k) => {

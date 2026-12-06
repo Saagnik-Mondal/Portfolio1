@@ -179,7 +179,7 @@ export default function Intro() {
       <div
         ref={layer}
         aria-hidden
-        className={`inset-x-0 top-0 h-[100lvh] overflow-hidden ${playing ? 'fixed z-[90] bg-black' : 'pointer-events-none absolute z-[11] mix-blend-screen'}`}
+        className={`dark inset-x-0 top-0 h-[100lvh] overflow-hidden ${playing ? 'fixed z-[90] bg-black' : 'pointer-events-none absolute z-[11] mix-blend-screen'}`}
         style={{ display: gl ? undefined : 'none' }}
       >
         <canvas ref={canvas} className="block h-[100lvh] w-full" />
@@ -199,7 +199,7 @@ export default function Intro() {
         animate={{ y: playing ? 0 : '100%' }}
         transition={{ duration: 0.9, ease: IN_OUT }}
       />
-      <div className={`fixed inset-0 z-[95] ${playing ? '' : 'pointer-events-none'}`} onClick={playing ? skipIntro : undefined}>
+      <div className={`dark fixed inset-0 z-[95] ${playing ? '' : 'pointer-events-none'}`} onClick={playing ? skipIntro : undefined}>
         <AnimatePresence>{playing && <Hud />}</AnimatePresence>
       </div>
     </>

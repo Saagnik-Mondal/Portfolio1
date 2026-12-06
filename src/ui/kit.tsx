@@ -172,7 +172,7 @@ export const Glyph = ({ g, className = '' }: { g: string; className?: string }) 
 )
 
 /** A title that rises into place word by word, as in a film's chapter card. */
-function Rise({ text, className = '' }: { text: string; className?: string }) {
+export function Rise({ text, className = '' }: { text: string; className?: string }) {
   const words = text.split(' ')
   return (
     <h2 className={className} aria-label={text}>

@@ -43,11 +43,11 @@ const lines = [
   '',
   `> ${p.roleLong}. ${p.tagline}. ${p.status}.`,
   '',
-  'Every number below is a real result from the project’s own evaluation, on data the model did not train on.',
+  'Every number below is real, from the project’s own files and evaluations; model results are on data the model did not train on.',
   '',
   '## Research',
   ...d.publications.map(
-    (x) => `- ${x.title}. ${x.role}, ${x.venue}, ${x.year} (${x.status}). Results: ${x.results.map((r) => `${r.value} ${r.label}`).join('; ')}.`,
+    (x) => `- ${x.title}. ${x.role}, ${x.venue}, ${x.year} (${x.status}). ${x.results.length ? `Results: ${x.results.map((r) => `${r.value} ${r.label}`).join('; ')}.` : x.abstract}`,
   ),
   '',
   '## Projects',

@@ -3,9 +3,10 @@ import { MotionConfig } from 'framer-motion'
 import Header from './sections/Header'
 import Intro from './intro/Intro'
 import Hero from './sections/Hero'
-import Research from './sections/Research'
 import Projects from './sections/Projects'
-import { Built, Contact, Experience, Footer, References } from './sections/Rest'
+import { Code, Contact, Footer, How, Papers } from './sections/Rest'
+import Agents from './ui/Agents'
+import Swarm from './ui/Swarm'
 import { startScroll } from './lib/scroll'
 
 export default function App() {
@@ -13,19 +14,24 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <div className="backdrop" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </div>
       <Intro />
-      <div className="grain" aria-hidden />
       <Header />
       <main className="relative">
         <Hero />
-        <Research />
         <Projects />
-        <Built />
-        <Experience />
-        <References />
+        <How />
+        <Code />
+        <Papers />
         <Contact />
       </main>
       <Footer />
+      <Agents />
+      <Swarm />
     </MotionConfig>
   )
 }

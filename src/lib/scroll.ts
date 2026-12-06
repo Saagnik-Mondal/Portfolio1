@@ -8,7 +8,7 @@ let lenis: Lenis | null = null
 
 export function startScroll() {
   if (!motionOK || lenis) return () => {}
-  const l = new Lenis({ duration: 1.1, anchors: { offset: -24 } })
+  const l = new Lenis({ lerp: 0.16, anchors: { offset: -24 } })
   lenis = l
   if (document.documentElement.style.overflow === 'hidden') l.stop()
   let id = 0
