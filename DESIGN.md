@@ -8,18 +8,68 @@ after the opening was rebuilt light (the dark v11 is in `archive/v11-dark/`):
   it, the hero turns light (`useLit` in `sections/Hero.tsx`). Colours are CSS variables;
   a `.dark` scope keeps the opening and the app windows dark.
 - **Backdrop:** warm light (peach, apricot, rose) drifting slowly behind the page.
-- **Agents at work:** labelled cursors (`ui/Agents.tsx`: retriever, verifier, agent,
-  monitor) glide to words marked `data-mark` and highlight them. This is what says "AI
-  agents" before anyone reads.
-- **The swarm:** when a block (`data-swarm`) scrolls in, 8–20 labelled cursors fly up fast
-  from below, each carrying a coloured strip, and drop its pieces (`data-drop`) into place,
-  then leave (`ui/Swarm.tsx`, Web Animations API). Saagnik asked for this after seeing
-  content.software's scroll. Scrolling uses Lenis with `lerp: 0.16`, so it feels quick.
+- **Copied from content.software, behaviour by behaviour (6 Dec 2026).** Saagnik asked for their
+  site's behaviours in detail, so their page, build script, notes demo, articles and FAQ were
+  studied. What they do, and what this site now does:
+  - **The build plays once** (`ui/build.ts`). Each piece (`data-type` text, `data-block` chips,
+    tables, windows) is built the first time it scrolls into view. Pieces already scrolled past
+    are simply in place, and nothing replays on the way back up.
+  - **Agents type the text in.** Cursors labelled "agent 01", "agent 02" … pop in near a piece,
+    fly over and type it letter by letter. A long paragraph is split into runs of 32–56
+    letters, so several agents type it at once; big headings use shorter runs. Blocks are wiped
+    in by an agent dragging from corner to corner. Highlights (`data-mark`, two-colour
+    `HlLink`s) stretch open only after their words are typed. Each agent then shrinks away
+    (label, then arrow). The original text nodes are put back afterwards, so React's DOM is
+    untouched.
+  - **One guided notes demo** (`ui/notes.ts`, `data-notes-demo="RAG"` in block (1)). Once, a
+    plain black cursor selects "RAG" letter by letter, a black Explain pill appears, the cursor
+    clicks it, and Note 01 opens with the hint "Select any text to try it." It stops the moment
+    the visitor touches the page.
+  - **Select any text → Explain.** A note is a card in a highlighter colour: "NOTE 01 · “words”",
+    − to fold, × or Escape to close, drag (or arrow keys) to move, a "Writing" moment, then the
+    text types in, a black "Read more → <write-up title>", and a footer with "From: …" and
+    Copy. The selected words stay highlighted in the note's colour (CSS Highlight API). Notes
+    come from `data/notes.ts`: terms matched as whole words, else the section's
+    `data-explain` entry. Written in advance; nothing is sent anywhere (theirs uses an LLM).
+  - **Numbered blocks.** The statement's (1)(2)(3) are footnotes for three blocks below it, each
+    with a two-colour link to its write-up and "See it working".
+  - **Write-ups** (`data/writeups.ts`, `pages/Article.tsx`, `/notes/<slug>/`): one page per
+    project, like their journal. Year / kind, big title, coloured topic tags, plain sections
+    with ASCII tables, "What isn't done yet", code chip, Read next, two Read more cards, and a
+    reading-progress bar. Not built by agents (theirs aren't either). `vercel.json` rewrites
+    `/notes/*` to the app.
+  - **FAQs.** Once the questions are typed in, a "faq agent" boxes one and opens it.
+  - **Notes, like their journal** (`pages/Notes.tsx`). `/notes/` lists all 15 notes; categories
+    `/notes/category/projects|explainers/` and topics `/notes/topic/<slug>/` filter it. Each list
+    page has a big title, one line about it, Categories and Topics rows with counts (the current
+    one inked), then the entries: year / category, title, summary, topic tags. Every tag and
+    category on a card or a note page opens its list.
+  - **Explainers** (`data/explainers.ts`): 10 pages for the ideas behind the projects (RAG,
+    hallucination, words vs meaning search, rerankers, prompt injection, agents, drift,
+    calibration, on-device AI, testing on unseen data). Each ties the idea to where it was used,
+    with only real numbers, and ends with "What it doesn't solve". A note's Read more opens the
+    explainer when the selected words are a general idea, and the project write-up otherwise.
+  - **Live windows, used by a person** (`demo/director.ts`, `demo/kit.tsx`). Theirs is the real
+    Studio app with mock data, driven by scripted scenes. Ours does the same for each project:
+    a small light app (chat, eval table, video call, assistant, dashboard) and one plain pointer
+    that uses it. It glides to a real button (`data-sc`), ease-out, 280–760 ms by distance, aims
+    a little left of centre, presses (ripple, button darkens) and the app's own click handler
+    runs. It types into a field at an uneven pace (34–57 ms a letter, longer after spaces and
+    punctuation) with a drawn caret; the field is marked, not focused, so a visitor's own text
+    selection is never taken. It stops to read, points without clicking, scrolls things into
+    view. Tool calls sit on a rail (pulsing dot, then green / amber / red); a shimmering
+    "Searching…" shows while the AI works, then the answer appears whole. A caption pill says
+    each step in plain words. It pauses off screen, isn't clickable (like theirs on the home
+    page), loops, and shows the final state with reduced motion. The old timed replays are in
+    archive/v12-replays.
+  - **Header.** Like theirs, the bar is see-through and lets clicks pass; the signature sits on
+    a solid highlighter chip and Reach out is a solid chip, so text slides behind them instead
+    of the signature's strokes landing on top of the text. It never hides.
 - **No signature in the footer:** he asked for it to be removed.
-- **Sections, all short:** hero (name, one line, chips) → statement in serif with numbered
-  notes → Work (five entries; one sticky live window beside them, `src/demo/`) → How I build
+- **Sections, all short:** hero (name, one line, chips) → statement in serif with (1)(2)(3)
+  → the three numbered blocks → Work (five entries; one sticky live window beside them, `src/demo/`) → How I build
   (three ASCII diagrams) → Code (git clone chips, ASCII table of real results) → Papers →
-  Contact → signature.
+  Write-ups → FAQs → Contact → footer.
 - **Removed:** grain, marquee, act titles, [n] citations and the references list, credits,
   toolkit lists, the contact form. Keep it this lean.
 
